@@ -245,7 +245,7 @@ export function checkPostcode(input: string): PostcodeResult {
   const clean = input.trim().toUpperCase().replace(/\s+/g, " ");
   const m = clean.replace(" ", "").match(UK_POSTCODE);
   if (!m) return { status: "invalid" };
-  const outward = m[1];
+  const outward = m[1] ?? "";
   const postcode = `${m[1]} ${m[2]}`;
   const area = serviceAreas.find((a) => a.enabled && a.prefixes.includes(outward));
   return area ? { status: "covered", area: area.name, postcode } : { status: "not-covered", postcode };

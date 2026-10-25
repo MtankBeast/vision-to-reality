@@ -20,7 +20,7 @@ const schema = z.object({
  * in the backend phase (see roadmap.md), so for now we say so honestly.
  */
 export function EnquiryForm({ mode, defaultService }: { mode: "quote" | "contact"; defaultService?: string | undefined }) {
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Partial<Record<"category" | "name" | "email" | "message", string>>>({});
   const [done, setDone] = useState(false);
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
