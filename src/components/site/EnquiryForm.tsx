@@ -19,7 +19,7 @@ const schema = z.object({
  * Enquiry / quotation form. Validation is live; saving submissions is wired up
  * in the backend phase (see roadmap.md), so for now we say so honestly.
  */
-export function EnquiryForm({ mode, defaultService }: { mode: "quote" | "contact"; defaultService?: string }) {
+export function EnquiryForm({ mode, defaultService }: { mode: "quote" | "contact"; defaultService?: string | undefined }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
 

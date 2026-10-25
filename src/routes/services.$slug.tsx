@@ -91,7 +91,7 @@ function ServicePage() {
           <Eyebrow>{bookingModelLabel[s.bookingModel]}</Eyebrow>
           <h2 className="text-3xl font-bold">How to book</h2>
           <ol className="mt-8 grid gap-6 md:grid-cols-3">
-            {steps[s.bookingModel].map((t, i) => (
+            {(steps[s.bookingModel] ?? []).map((t, i) => (
               <li key={t} className="flex items-center gap-4">
                 <span className="grid size-10 place-items-center rounded-full bg-primary font-bold text-primary-foreground">{i + 1}</span>
                 <span className="font-semibold">{t}</span>
